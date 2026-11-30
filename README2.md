@@ -1,63 +1,85 @@
-# 🛒 Price Tracker — Aplikasi Pelacak & Perbandingan Harga Barang
+# Price Tracker
 
-**Price Tracker** adalah aplikasi berbasis *Command Line Interface* (CLI) yang dibangun menggunakan bahasa pemrograman Python untuk mencatat, mengelola, membandingkan, dan menganalisis riwayat harga barang di berbagai toko. Seluruh data disimpan secara lokal dalam file teks (`data_harga.txt`) berformat delimiter pipa (`|`).
+Aplikasi terminal berbasis Python untuk mencatat dan membandingkan harga barang di beberapa toko. Project UAS praktikum Dasar Pemrograman.
 
----
+## Deskripsi
 
-## 👥 Pembagian Tugas Kelompok
+Data contoh berisi harga kebutuhan sehari-hari di toko dan pasar wilayah Kota Bogor (Dramaga, Pasar Anyar, dan sekitarnya). Pengguna dapat menyimpan harga barang dari berbagai toko, lalu aplikasi menampilkan toko termurah, selisih harga, persen penghematan, riwayat kenaikan atau penurunan harga, dan peringkat toko yang paling hemat. Seluruh data disimpan di file teks.
 
-| Anggota | Persentase | Fokus Pengerjaan & Kontribusi |
-| :--- | :---: | :--- |
-| **Rian** | **40%** | Perancangan struktur data, deteksi path & operasi baca/simpan file (`data_harga.txt`) dengan penanganan error format, implementasi algoritma *Insertion Sort* & *Binary Search*, serta fitur CRUD (Tambah, Lihat, Cari, Ubah, Hapus data). |
-| **Aisyah** | **30%** | Pengembangan fitur perbandingan harga antar toko, pelacakan riwayat kenaikan/penurunan harga berdasarkan urutan catatan ID, dan perhitungan statistik toko paling hemat. |
-| **Mutiah** | **30%** | Validasi input pengguna (nominal harga positif & teks non-kosong), pemformatan mata uang Rupiah, fitur ekspor laporan ke `laporan_harga.txt`, serta penyusunan dataset dan dokumentasi. |
+## Struktur Folder
 
----
-
-## ✨ Fitur Utama
-
-1. **Tambah Data** — Menampilkan daftar kategori yang sudah tersedia, lalu menambahkan catatan harga barang baru (kategori, nama barang, toko, dan harga) dengan ID otomatis.
-2. **Lihat Data** — Menampilkan seluruh data dalam tabel terformat beserta jumlah total data, dengan 6 pilihan pengurutan (ID, Barang, Termurah, Termahal, Kategori, dan Toko).
-3. **Cari Data** — Mencari catatan berdasarkan kata kunci (nama barang, toko, atau kategori) maupun pencarian cepat berdasarkan ID.
-4. **Ubah Data** — Memperbarui rincian kategori, nama barang, toko, atau harga pada ID tertentu.
-5. **Hapus Data** — Menghapus entri data yang dipilih dengan langkah konfirmasi keamanan (`y/n`).
-6. **Bandingkan Harga Antar Toko** — Menampilkan perbandingan harga terbaru suatu barang di berbagai toko sekaligus menghitung selisih nominal dan persentase penghematan.
-7. **Riwayat Harga** — Melacak histori perubahan harga (naik, turun, atau tetap) suatu barang di toko tertentu berdasarkan urutan catatan ID, lengkap dengan harga terendah, tertinggi, dan rata-rata.
-8. **Statistik Toko** — Menghitung peringkat toko yang paling sering menawarkan harga termurah untuk barang yang dijual di minimal 2 toko.
-9. **Ekspor Laporan** — Menyimpan ringkasan perbandingan harga terbaru semua barang ke dalam file `laporan_harga.txt`.
-
----
-
-## 📁 Struktur Proyek
-
-```text
+```
 price-tracker/
-├── price_tracker.py     # Kode utama aplikasi Price Tracker
-├── data_harga.txt       # Database penyimpanan data harga barang
-├── laporan_harga.txt    # Hasil ekspor laporan perbandingan harga
-└── README.md            # Dokumentasi proyek
+├── price_tracker.py     
+├── data_harga.txt       
+├── laporan_harga.txt    
+└── README.md            
 ```
 
----
+| File | Keterangan |
+|------|------------|
+| `price_tracker.py` | Kode utama aplikasi |
+| `data_harga.txt` | Penyimpanan data harga barang |
+| `laporan_harga.txt` | Hasil ekspor laporan perbandingan harga (menu 9) |
+| `README.md` | Dokumentasi project |
 
-## ⚙️ Algoritma & Konsep Teknis
+## Cara Menjalankan
 
-* **File Handling (`File I/O`) & Path Detection**: Menggunakan `__file__` agar `data_harga.txt` selalu dibaca dari direktori yang sama dengan skrip, dilengkapi validasi 5 atribut (`id|kategori|barang|toko|harga`) dan *exception handling* untuk melewati baris yang formatnya tidak sesuai.
-* **Insertion Sort (`urutkan`)**: Mengurutkan daftar data secara *ascending* maupun *descending* berdasarkan berbagai kriteria tanpa bergantung pada fungsi *sorting* bawaan.
-* **Binary Search (`cari_id`)**: Mencari data spesifik berdasarkan ID secara efisien pada daftar data yang telah diurutkan.
-* **Input Validation**: Memastikan input teks tidak kosong (serta mengganti karakter `|` menjadi `-` agar tidak merusak pemisah kolom) dan input harga berupa bilangan bulat positif.
-
----
-
-## 🚀 Cara Menjalankan Aplikasi
-
-1. Pastikan **Python 3** sudah terinstal di perangkat kamu.
-2. Clone repositori ini ke komputer lokal:
-   ```bash
-   git clone [https://github.com/pranajai/price-tracker.git](https://github.com/pranajai/price-tracker.git)
-   cd price-tracker
+1. Pastikan Python 3 sudah terpasang.
    ```
-3. Jalankan program melalui terminal atau command prompt:
-   ```bash
+   python --version
+   ```
+2. Letakkan `price_tracker.py` dan `data_harga.txt` di folder yang sama.
+3. Buka terminal di folder tersebut, lalu jalankan:
+   ```
    python price_tracker.py
    ```
+
+Tidak perlu menginstal library tambahan.
+
+## Menu
+
+| No | Menu | Keterangan |
+|----|------|------------|
+| 1 | Tambah data | Menambah harga barang di suatu toko (Create) |
+| 2 | Lihat data | Menampilkan semua data dengan 6 pilihan pengurutan (Read) |
+| 3 | Cari data | Pencarian berdasarkan kata kunci atau ID |
+| 4 | Ubah data | Mengubah kategori, barang, toko, atau harga (Update) |
+| 5 | Hapus data | Menghapus data berdasarkan ID (Delete) |
+| 6 | Bandingkan harga antar toko | Menampilkan toko termurah dan jumlah penghematan |
+| 7 | Riwayat harga | Perubahan harga suatu barang di satu toko |
+| 8 | Statistik toko | Peringkat toko yang paling sering termurah |
+| 9 | Ekspor laporan | Membuat file `laporan_harga.txt` |
+| 0 | Keluar | Menutup program |
+
+## Format Data
+
+Setiap baris di `data_harga.txt` berisi satu data dengan pemisah `|`:
+
+```
+id|kategori|barang|toko|harga
+```
+
+Contoh:
+
+```
+1|Mie Instan|Indomie Goreng|Indomaret|3500
+```
+
+## Penerapan Materi Praktikum
+
+| Materi | Penerapan |
+|--------|-----------|
+| Tipe data koleksi | List of dictionary untuk data, dictionary untuk pengelompokan harga dan skor toko, set untuk kategori dan toko unik, tuple untuk hasil perulangan |
+| Fungsi | Program dipecah menjadi fungsi untuk file, input, sorting, searching, dan setiap menu |
+| Searching | Linear search untuk kata kunci dan binary search untuk ID |
+| Sorting | Insertion sort pada fungsi `urutkan` |
+| String | Parsing baris file dengan `split`, normalisasi dengan `lower`, `title`, dan `strip`, serta format tampilan dengan f-string |
+
+## Anggota dan Pembagian Tugas
+
+| Nama | NIM | Tugas |
+|------|-----|-------|
+|      |     |       |
+|      |     |       |
+|      |     |       |
